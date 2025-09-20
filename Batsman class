@@ -1,0 +1,69 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Batsman {
+private:
+    int bcode;           // Batsman code
+    string bname;        // Batsman name
+    int innings;         // Number of innings
+    int notout;          // Number of not outs
+    int runs;            // Number of runs
+
+public:
+    // Function to accept values for bcode, bname, innings, notout, and runs
+    void getdata() {
+        cout << "Enter batsman code: ";
+        cin >> bcode;
+        cin.ignore();  // To ignore the newline character left by cin
+
+        cout << "Enter batsman name: ";
+        getline(cin, bname);
+
+        cout << "Enter number of innings: ";
+        cin >> innings;
+
+        cout << "Enter number of not outs: ";
+        cin >> notout;
+
+        cout << "Enter number of runs: ";
+        cin >> runs;
+    }
+
+    // Function to calculate the batting average
+    float calcavg() {
+        if (innings - notout != 0) {
+            return (float)runs / (innings - notout);
+        } else {
+            return 0.0;  // If innings - notout is 0, average is not possible
+        }
+    }
+
+    // Function to display batsman details
+    void displaydata() {
+        cout << "\nBatsman Code: " << bcode
+             << "\nBatsman Name: " << bname
+             << "\nInnings: " << innings
+             << "\nNot Out: " << notout
+             << "\nRuns: " << runs
+             << "\nBatting Average: " << calcavg() << endl;
+    }
+};
+
+int main() {
+    Batsman players[10];  // Array of 10 Batsman objects
+
+    // Input data for 10 players
+    for (int i = 0; i < 10; i++) {
+        cout << "\nEnter details for Player " << (i + 1) << ":\n";
+        players[i].getdata();
+    }
+
+    // Display data for all players
+    cout << "\nBatsman Details:\n";
+    for (int i = 0; i < 10; i++) {
+        players[i].displaydata();
+    }
+
+    return 0;
+}
