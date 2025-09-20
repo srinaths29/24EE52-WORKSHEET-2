@@ -1,0 +1,66 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Employee {
+private:
+    int employee_number;
+    string employee_name;
+    float basic_pay;
+    float DA, HRA, CCA, PF, gross_pay, net_pay;
+
+public:
+    // Function to input employee details
+    void getdata() {
+        cout << "Enter Employee Number: ";
+        cin >> employee_number;
+        cin.ignore(); // To ignore the newline character after entering the number
+        cout << "Enter Employee Name: ";
+        getline(cin, employee_name);
+        cout << "Enter Basic Pay: ";
+        cin >> basic_pay;
+    }
+
+    // Function to compute all salary components
+    void computeSalary() {
+        DA = 0.32 * basic_pay;  // DA = 32% of basic pay
+        HRA = 0.15 * basic_pay; // HRA = 15% of basic pay
+        CCA = 0.10 * basic_pay; // CCA = 10% of basic pay
+        PF = 0.15 * basic_pay;  // PF = 15% of basic pay
+
+        gross_pay = basic_pay + DA + HRA + CCA + PF; // Gross Pay calculation
+        net_pay = gross_pay - PF; // Net Pay calculation (after PF deduction)
+    }
+
+    // Function to display salary slip
+    void displaySalarySlip() {
+        cout << "\nSalary Slip for Employee: " << employee_name << endl;
+        cout << "Employee Number: " << employee_number << endl;
+        cout << "Basic Pay: " << basic_pay << endl;
+        cout << "DA (32%): " << DA << endl;
+        cout << "HRA (15%): " << HRA << endl;
+        cout << "CCA (10%): " << CCA << endl;
+        cout << "PF (15%): " << PF << endl;
+        cout << "Gross Pay: " << gross_pay << endl;
+        cout << "Net Pay: " << net_pay << endl;
+    }
+};
+
+int main() {
+    Employee employees[5];  // Array of 5 Employee objects
+
+    // Input data for all 5 employees
+    for (int i = 0; i < 5; i++) {
+        cout << "\nEnter details for Employee " << (i + 1) << ":\n";
+        employees[i].getdata();
+        employees[i].computeSalary(); // Calculate salary components for each employee
+    }
+
+    // Display salary slips for all employees
+    cout << "\nSalary Slips for All Employees:\n";
+    for (int i = 0; i < 5; i++) {
+        employees[i].displaySalarySlip(); // Display salary slip for each employee
+    }
+
+    return 0;
+}
