@@ -1,0 +1,95 @@
+#include <iostream>
+#include <string>
+#include <limits> // For numeric_limits
+using namespace std;
+
+class Country {
+private:
+    string country_name;
+    long population;
+    double area;
+
+public:
+    // Function to input the country details
+    void getdata() {
+        cout << "Enter country name: ";
+        getline(cin, country_name);
+        cout << "Enter population: ";
+        cin >> population;
+        cout << "Enter area (in square kilometers): ";
+        cin >> area;
+        cin.ignore();  // To ignore the newline character after entering the area
+    }
+
+    // Function to calculate population density
+    double populationDensity() {
+        return population / area;  // Population density = population / area
+    }
+
+    // Getter functions
+    string getCountryName() {
+        return country_name;
+    }
+
+    long getPopulation() {
+        return population;
+    }
+
+    double getArea() {
+        return area;
+    }
+};
+
+// Main function
+int main() {
+    int n;
+
+    // Ask the user how many countries they want to input
+    cout << "Enter the number of countries: ";
+    cin >> n;
+    cin.ignore(); // To ignore the newline character after entering the number
+
+    // Create an array of Country objects
+    Country countries[n];
+
+    // Input data for each country
+    for (int i = 0; i < n; i++) {
+        cout << "\nEnter details for country " << (i + 1) << ":\n";
+        countries[i].getdata();
+    }
+
+    // Initialize variables to store the countries with the largest area, smallest population, and smallest population density
+    string countryWithLargestArea, countryWithSmallestPopulation, countryWithSmallestDensity;
+    double largestArea = 0, smallestPopulationDensity = numeric_limits<double>::max();
+    long smallestPopulation = numeric_limits<long>::max();
+
+    // Find the countries based on the required conditions
+    for (int i = 0; i < n; i++) {
+        double density = countries[i].populationDensity();
+
+        // Country with the largest area
+        if (countries[i].getArea() > largestArea) {
+            largestArea = countries[i].getArea();
+            countryWithLargestArea = countries[i].getCountryName();
+        }
+
+        // Country with the smallest population
+        if (countries[i].getPopulation() < smallestPopulation) {
+            smallestPopulation = countries[i].getPopulation();
+            countryWithSmallestPopulation = countries[i].getCountryName();
+        }
+
+        // Country with the smallest population density
+        if (density < smallestPopulationDensity) {
+            smallestPopulationDensity = density;
+            countryWithSmallestDensity = countries[i].getCountryName();
+        }
+    }
+
+    // Display the results
+    cout << "\nCountry with the largest area: " << countryWithLargestArea << endl;
+    cout << "Country with the smallest population: " << countryWithSmallestPopulation << endl;
+    cout << "Country with the smallest population density: " << countryWithSmallestDensity << endl;
+
+    return 0;
+}
